@@ -111,7 +111,7 @@ update. A client on the old feed cannot discover a new URL by itself.
   aliases preserve existing references. Check administrator overrides,
   masks and enabled state. Keep the existing `/run/xavier-platform` and
   `/run/xavier-fan` state for a single controller. Recheck cooling before
-  opting into management policy. The Xavier CDI file keeps its hardware name.
+  opting into power-mode initialization. The Xavier CDI file keeps its hardware name.
 
 Record a fresh install, an upgrade and a recovery test for each advertised
 combination. [Promote](../RELEASING.md) only the reviewed snapshot. Restoring

@@ -101,8 +101,7 @@ git -C "$candidate" diff --submodule=log "${PREVIOUS_PARENT:?}" HEAD
 - For publication, make approved source and packaging refs reachable
   first, then integration, then the parent. Verify a fresh recursive clone
   with the intended audience's access. Confirm the branch or tag resolves
-  to the exact parent in the record. The optional kernel history can be
-  checked separately.
+  to the exact parent in the record.
 - Preserve the tested commit when integrating it into the maintenance
   branch. If histories diverge, reconcile explicitly and re-evaluate the
   resulting selection. A merge or squash can create a different parent.

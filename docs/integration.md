@@ -86,7 +86,7 @@ Names in the middle column are under `source/`. Packaging names are under
 | Fedora Linux | Signed source RPM | `kernel-tegra` |
 | External modules | `linux-nv-oot.git`, `linux-nvgpu.git`, `nvethernetrm.git`, `tegra-platform` | `tegra-kmod`, plus the separate `tegra-actmon` build from selected OOT files |
 | Board and boot | `tegra-board` and the prepared kernel DTS subset | `tegra-board`, kernel-install, dracut and UKI tooling |
-| Power and cooling | `tegra-platform-tools`, vendor power lock | `tegra-platform-tools` and `tegra-platform-vendor`. Management services are opt-in. |
+| Power and cooling | `tegra-platform-tools`, vendor power lock | `tegra-platform-tools` and `tegra-platform-vendor`. Automatic fan control is enabled on fresh installs. Power-mode changes are opt-in. |
 | Device firmware and compute | `tegra-userspace-repack` and four vendor locks | `tegra-firmware`, `tegra-l4t-compute`, `tegra-cuda-toolkit` and the vendor power package |
 | Test workloads | `tegra-cuda-tests`, `tegra-platform-tests` | Matching test RPMs, `tegra-llama-reference` and `smollm2-360m-instruct-f16` for the lab |
 | Optional tools | Spec-owned inputs and reviewed third-party sources | `tegrastats`, `jetson-stats`, `python-smbus2` and `tegra-cdi` |
@@ -111,16 +111,15 @@ Three distinctions matter when debugging a board.
 
 ### The kernel has two useful views
 
-For development, the optional Git fork shows the upstream Linux, Fedora and
-Xavier changes separately. For packaging, the exact signed Fedora **source
-RPM** (SRPM) supplies the Linux archive, distribution patch, spec and other
-Fedora inputs. `packaging/kernel-tegra/tegra-layer.toml` lists the local
-mails, configuration, build ID and narrow spec adaptation.
+For development, compare upstream Linux with the corresponding Fedora
+kernel-ark source tag. The public checkout omits a duplicate kernel fork.
+For packaging, the exact signed Fedora **source RPM** (SRPM) supplies
+the Linux archive, distribution patch, spec and other Fedora inputs.
+`packaging/kernel-tegra/tegra-layer.toml` lists the ordered local
+patches, configuration, build ID and spec adaptation.
 
-For example, in the 7.3.8 selection, `v7.3.8` is the Linux reference,
-`kernel-7.3.8-0` is the Fedora source reference and `tegra/r36-7.3.8` adds
-the local work. The corresponding package starts from
-`kernel-7.3.8-300.fc45.src.rpm`. The local build ID `.8.tegra.va39` gives
+For 7.3.8, compare Linux `v7.3.8` with Fedora `kernel-7.3.8-0`.
+Apply the local layer to `kernel-7.3.8-300.fc45.src.rpm`. The local build ID `.8.tegra.va39` gives
 `7.3.8-300.8.tegra.va39.fc45.aarch64`. These labels answer different
 questions. The Fedora Git tag alone does not select a signed SRPM.
 
@@ -176,7 +175,6 @@ make -C integration check-pins
 | Lock entry | Meaning |
 |---|---|
 | `kernel.fedora` | Exact source RPM name, version, release, URL, digest and approved signing key |
-| `development.kernel` | Optional source history with a Fedora base and a development tip |
 | `repositories` | NVIDIA OOT and GPU paths, upstream URLs, base commits, `build_branch` selectors and full tips in `branches` |
 | `dependencies` | Exact unmodified Ethernet RM revision |
 | `projects` | Source commits for the board, platform, tools, tests, repacker, image description and firmware |
@@ -190,8 +188,7 @@ home, user keys or machine addresses.
 
 `check-pins` compares the committed parent links with the checked-out
 integration commit and its committed lock. It checks the declared profile
-kernel release and both vendor patch ranges. It deliberately skips the
-optional kernel history. It does not certify every working tree, binary or
+kernel release and both vendor patch ranges. It does not certify every working tree, binary or
 board. Check `git status` and `git submodule status` as separate steps.
 
 Read package versions from the **selected** specs even if a component

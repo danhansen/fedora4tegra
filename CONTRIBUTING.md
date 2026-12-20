@@ -71,11 +71,11 @@ and generated packaging files out of vendor commit ranges.
 ### 2. Give changed packages a distinct identity
 
 Edit `packaging/tegra-kmod/tegra-kmod.spec`. Advance `Release` and add a
-changelog entry. For example, a successor to `36.5-3.13` could use
-`3.14%{?dist}` if still available. Check the highest version already shipped.
+changelog entry. For example, a successor to `36.5-3.14` could use
+`3.15%{?dist}` if still available. Check the highest version already shipped.
 
 In `packaging/tegra-profiles/tegra-profiles.spec` raise the three
-minimum requirements together to the new version-release, here `36.5-3.14`.
+minimum requirements together to the new version-release, here `36.5-3.15`.
 
 - `kmod-tegra-%{candidate_kernel}` covers prebuilt modules at boot.
 - `tegra-kmod-common` covers the matching shared files.

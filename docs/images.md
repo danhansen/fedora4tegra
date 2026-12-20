@@ -145,8 +145,15 @@ make image TEGRA_BOARD=xavier-nx MODULE_VARIANT=0000 \
 KIWI creates `fedora` (UID 1000) with key-only SSH and cloud-init disabled.
 Set `LOGIN_USER` to change the account name. Choose a unique hostname for
 each machine. `lab` defaults to passwordless sudo. The smaller profiles
-require an explicit choice and include automatic fan management from profiles 45.1-17. Confirm cooling
-on every deployment.
+require an explicit choice.
+
+All profiles from 45.1-17 include automatic cooling. The image verifier
+checks the fan service boot link, unit files and NVIDIA controller. It
+rejects unexpected power or maximum fan startup links. On the board,
+confirm `systemctl is-enabled tegra-fan.service` and
+`systemctl is-active tegra-fan.service`. Check fan RPM and temperatures
+under sustained load before qualifying a release. A forced maximum speed
+during benchmarking does not exercise the automatic profile.
 
 For AGX lab qualification choose `TEGRA_BOARD=agx-xavier`, `MODULE_VARIANT=p2972-0000`,
 `BOOT_MODE=sdcard`, `TEGRA_PROFILE=lab` and `IMAGE_PACKAGES=tegrastats`.
