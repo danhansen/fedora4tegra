@@ -105,6 +105,32 @@ Check `systemctl status tegra-fan.service` and verify RPM and temperatures
 under load. Starting it while the maximum override is active will end
 that override. Power-mode initialization remains opt-in.
 
+### Temporary maximum fan speed
+
+For a 15-minute benchmark on a board with automatic cooling enabled,
+schedule the return **before** starting maximum speed. Run these together
+on the board. Change `15min` to the required duration.
+
+~~~sh
+sudo systemd-run --unit=tegra-fan-return --on-active=15min \
+  --timer-property=AccuracySec=1s --timer-property=RemainAfterElapse=no \
+  /usr/bin/systemctl start tegra-fan.service &&
+  sudo systemctl start tegra-fan-max.service
+~~~
+
+Check the deadline with `systemctl list-timers tegra-fan-return.timer`.
+The system timer survives logout. The fixed name prevents accidentally
+stacking deadlines. The services conflict, so starting automatic control
+releases the maximum override first. To return early, run
+`sudo systemctl start tegra-fan.service`, then cancel the pending timer
+with `sudo systemctl stop tegra-fan-return.timer`. Confirm the service
+is active and check RPM and temperatures. A reboot drops the transient
+timer and starts the enabled automatic service.
+
+Starting `tegra-fan-max.service` directly or using `jetson_clocks --fan`
+does not schedule a return. The timer only changes fan ownership. Restore
+any separate clock or power changes independently.
+
 ## 5. Compose or promote only after review
 
 Use [KIWI](images.md#compose-from-prebuilt-rpms) for a new disk image.
