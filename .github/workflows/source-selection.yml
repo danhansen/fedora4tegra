@@ -30,3 +30,7 @@ jobs:
         run: make -C integration check-pins
       - name: Check staging with local fixtures
         run: make -C integration check-staging
+      - name: Install offline media test tools
+        run: sudo apt-get update && sudo apt-get install -y fdisk dosfstools mtools btrfs-progs
+      - name: Rehearse Xavier disk layouts on sparse files
+        run: make -C integration check-installer

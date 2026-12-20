@@ -10,6 +10,8 @@ where they left off.
 
 ## Start at the right step
 
+See the [installer design](installation-design.md) and [offline media commands](../integration/installer/README.md).
+
 | What you have | Where to start | What to pass on |
 |---|---|---|
 | An earlier Xavier installation or checkout | [Naming and upgrade guide](migration.md) | Verified new inputs, explicit board and a tested upgrade or rollback path |
