@@ -1,0 +1,6 @@
+# Duplicate bare backing store of the existing Fedora dist-git worktree.
+/packaging/kernel-tegra.git/
+/packaging/kernel-xavier.git/
+# Optional superproject scratch area; component build outputs stay ignored by
+# their owning integration repository.
+/work/

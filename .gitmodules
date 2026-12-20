@@ -1,0 +1,90 @@
+[submodule "integration"]
+	path = integration
+	url = ../fedora4tegra-integration.git
+[submodule "packaging/jetson-stats"]
+	path = packaging/jetson-stats
+	url = ../fedora4tegra-rpms-jetson-stats.git
+[submodule "packaging/kernel-tegra"]
+	path = packaging/kernel-tegra
+	url = ../fedora4tegra-rpms-kernel.git
+[submodule "packaging/python-smbus2"]
+	path = packaging/python-smbus2
+	url = ../fedora4tegra-rpms-python-smbus2.git
+[submodule "packaging/smollm2-360m-instruct-f16"]
+	path = packaging/smollm2-360m-instruct-f16
+	url = ../fedora4tegra-rpms-smollm2-360m-instruct-f16.git
+[submodule "packaging/tegra-actmon"]
+	path = packaging/tegra-actmon
+	url = ../fedora4tegra-rpms-actmon.git
+[submodule "packaging/tegra-board"]
+	path = packaging/tegra-board
+	url = ../fedora4tegra-rpms-board.git
+[submodule "packaging/tegra-cdi"]
+	path = packaging/tegra-cdi
+	url = ../fedora4tegra-rpms-cdi.git
+[submodule "packaging/tegra-cuda-tests"]
+	path = packaging/tegra-cuda-tests
+	url = ../fedora4tegra-rpms-cuda-tests.git
+[submodule "packaging/tegra-cuda-toolkit"]
+	path = packaging/tegra-cuda-toolkit
+	url = ../fedora4tegra-rpms-cuda-toolkit.git
+[submodule "packaging/tegra-firmware"]
+	path = packaging/tegra-firmware
+	url = ../fedora4tegra-rpms-firmware.git
+[submodule "packaging/tegra-kmod"]
+	path = packaging/tegra-kmod
+	url = ../fedora4tegra-rpms-kmod.git
+[submodule "packaging/tegra-l4t-compute"]
+	path = packaging/tegra-l4t-compute
+	url = ../fedora4tegra-rpms-l4t-compute.git
+[submodule "packaging/tegra-llama-reference"]
+	path = packaging/tegra-llama-reference
+	url = ../fedora4tegra-rpms-llama-reference.git
+[submodule "packaging/tegra-platform-tests"]
+	path = packaging/tegra-platform-tests
+	url = ../fedora4tegra-rpms-platform-tests.git
+[submodule "packaging/tegra-platform-tools"]
+	path = packaging/tegra-platform-tools
+	url = ../fedora4tegra-rpms-platform-tools.git
+[submodule "packaging/tegra-platform-vendor"]
+	path = packaging/tegra-platform-vendor
+	url = ../fedora4tegra-rpms-platform-vendor.git
+[submodule "packaging/tegra-profiles"]
+	path = packaging/tegra-profiles
+	url = ../fedora4tegra-rpms-profiles.git
+[submodule "packaging/tegrastats"]
+	path = packaging/tegrastats
+	url = ../fedora4tegra-rpms-tegrastats.git
+[submodule "source/fedora-kiwi-descriptions"]
+	path = source/fedora-kiwi-descriptions
+	url = ../fedora4tegra-kiwi-descriptions.git
+[submodule "source/linux-nv-oot.git"]
+	path = source/linux-nv-oot.git
+	url = ../fedora4tegra-linux-nv-oot.git
+[submodule "source/linux-nvgpu.git"]
+	path = source/linux-nvgpu.git
+	url = ../fedora4tegra-linux-nvgpu.git
+[submodule "source/nvethernetrm.git"]
+	path = source/nvethernetrm.git
+	url = ../fedora4tegra-nvethernetrm.git
+[submodule "source/tegra-board"]
+	path = source/tegra-board
+	url = ../fedora4tegra-board.git
+[submodule "source/tegra-cuda-tests"]
+	path = source/tegra-cuda-tests
+	url = ../fedora4tegra-cuda-tests.git
+[submodule "source/tegra-platform"]
+	path = source/tegra-platform
+	url = ../fedora4tegra-platform.git
+[submodule "source/tegra-platform-tests"]
+	path = source/tegra-platform-tests
+	url = ../fedora4tegra-platform-tests.git
+[submodule "source/tegra-platform-tools"]
+	path = source/tegra-platform-tools
+	url = ../fedora4tegra-platform-tools.git
+[submodule "source/tegra-uefi"]
+	path = source/tegra-uefi
+	url = ../fedora4tegra-uefi.git
+[submodule "source/tegra-userspace-repack"]
+	path = source/tegra-userspace-repack
+	url = ../fedora4tegra-userspace-repack.git
