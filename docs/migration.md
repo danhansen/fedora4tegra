@@ -68,16 +68,16 @@ update. A client on the old feed cannot discover a new URL by itself.
 
 1. Keep the original signed Fedora SRPM. The selected layer in
    `packaging/kernel-tegra/tegra-layer.toml` produces
-   `7.3.8-300.8.tegra.va39.fc45.aarch64`. Its numeric build ID sorts
-   after `300.xavier7va39.fc45`. The Fedora `kernel-*` binary names stay
+   `7.3.8-300.9.tegra.64k.va48.fc45.aarch64`. Its numeric build ID sorts
+   after both `300.8.tegra.va39` and `300.8.tegra.lab64k.va48`. The Fedora `kernel-*` binary names stay
    unchanged. Never relabel the previous kernel or reuse its kmods.
 2. Prepare the [support package baseline](building.md) including
-   `tegra-firmware` 35.6.2-3, `tegra-platform-tools` and `tegra-platform-management`
-   0.1-11, `tegra-cuda-tests` 0.1-6 and the ACTMON 36.0-5 akmod and common
+   `tegra-firmware` 35.6.2-4, `tegra-platform-tools` and `tegra-platform-management`
+   0.1-12, `tegra-cuda-tests` 0.1-6 and the ACTMON 36.0-5 akmod and common
    files. Include optional packages only where wanted. Keep original
    receipts for all unchanged packages.
 3. Use `make replay` for a deliberate build of these exact pins. Check
-   `tegra-kmod` 36.5-3.10, both module families against the new kernel,
+   `tegra-kmod` 36.5-3.14, both module families against the new kernel,
    the board RPM and the four matching profile RPMs. An upstream discovery
    run can return no changes even when the local layer requires rebuilding.
 4. [Stage a separate snapshot](images.md#stage-a-private-snapshot) with

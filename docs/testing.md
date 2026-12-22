@@ -159,12 +159,12 @@ rpm -qp --qf '%{VERSION}-%{RELEASE}\n' "${META_RPM:?}"
 ```
 
 Put the values in a private environment file outside the source export.
-For example, the 7.3.8 selection with metapackage release 13 on NX gives
+For example, the 7.3.8 selection with metapackage release 18 on NX gives
 the following. Replace them for the candidate under test.
 
 ```ini
-TEGRA_EXPECTED_KERNEL=7.3.8-300.8.tegra.va39.fc45.aarch64
-TEGRA_EXPECTED_META=45.1-14.fc45
+TEGRA_EXPECTED_KERNEL=7.3.8-300.9.tegra.64k.va48.fc45.aarch64
+TEGRA_EXPECTED_META=45.1-18.fc45
 TEGRA_EXPECTED_BOARD=xavier-nx
 TEGRA_ACCEPTANCE_SCOPE=full
 ```

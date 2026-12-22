@@ -2,9 +2,9 @@
 
 # What the Xavier driver package contains
 
-The 36.5-3.14 development candidate includes **DLA** for inference,
-**PVA** for vision and the Tegra peer-memory interface. DLA and PVA are
-experimental on Xavier. The [accelerator checks](../integration/tests/accelerators/README.md)
+The standard 36.5-3.14 package includes **DLA** for inference,
+**PVA** for vision and the Tegra peer-memory interface. Both DLA engines passed the
+[AGX CVSRAM test](agx-cvsram.md). PVA needs separate qualification. The [accelerator checks](../integration/tests/accelerators/README.md)
 separate firmware communication from actual workload execution.
 A working CUDA application cannot establish that either engine ran.
 
@@ -79,6 +79,10 @@ VPU programs are authorized. A successful DLA ping or PVA mailbox
 read still needs a known-answer workload before release.
 
 ## Tegra peer memory
+
+On the default 64 KiB kernel, `nvidia_p2p_get_pages()` returns
+`-EOPNOTSUPP`. If you use this interface, keep a 4 KiB boot entry
+with its matching kernel and modules.
 
 R36 includes `drivers/nv-p2p`. The 3.10 package skipped this directory.
 There was no port of its client interface to DMA-BUF. Existing DMA-BUF

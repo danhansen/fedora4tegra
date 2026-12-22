@@ -119,8 +119,8 @@ the Linux archive, distribution patch, spec and other Fedora inputs.
 patches, configuration, build ID and spec adaptation.
 
 For 7.3.8, compare Linux `v7.3.8` with Fedora `kernel-7.3.8-0`.
-Apply the local layer to `kernel-7.3.8-300.fc45.src.rpm`. The local build ID `.8.tegra.va39` gives
-`7.3.8-300.8.tegra.va39.fc45.aarch64`. These labels answer different
+Apply the local layer to `kernel-7.3.8-300.fc45.src.rpm`. The local build ID `.9.tegra.64k.va48` gives
+`7.3.8-300.9.tegra.64k.va48.fc45.aarch64`. These labels answer different
 questions. The Fedora Git tag alone does not select a signed SRPM.
 
 Compare patch contents with the prepared Fedora source at each refresh.

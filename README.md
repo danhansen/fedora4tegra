@@ -18,7 +18,7 @@ prebuilt drivers and keep the system current through DNF.
 ## What you can build
 
 The Fedora 45 port uses the Fedora kernel source RPM with a small packaging
-layer and a 39-bit virtual address configuration. NVIDIA's R36 driver sources
+layer, 64 KiB base pages and 48-bit virtual addresses. NVIDIA's R36 driver sources
 supply the GPU, Host1x, media and Ethernet paths. Xavier-specific platform
 code, device trees and selected earlier vendor components supply the parts
 Tegra194 still needs. For example, the 7.3.8 selection pairs Tegra 36.5
@@ -26,10 +26,14 @@ drivers with L4T 36.5.2 compute libraries and the CUDA 12.6.68 toolkit.
 The [integration guide](docs/integration.md#read-a-selection) shows how to
 check the versions on your branch.
 
-The current development candidate adds [Tegra peer memory, DLA and
-PVA](docs/driver-coverage.md). The accelerators need hardware qualification.
-See the [opt-in tests](integration/tests/accelerators/README.md) for the
-firmware probes, cuDLA and VPI 2 workloads.
+The default kernel targets sustained inference on Xavier. Larger CPU pages
+let each CPU TLB entry cover 16 times as much memory as a 4 KiB page.
+GPU mappings and application throughput depend on the workload.
+
+The standard [driver package](docs/driver-coverage.md) includes DLA and PVA.
+On AGX Xavier, both DLA engines can share [4 MiB of CVSRAM](docs/agx-cvsram.md).
+All profiles enable automatic fan control. Tegra peer memory requires a
+separate 4 KiB kernel and matching modules.
 
 Choose one image profile. The `tegra-profiles` source RPM builds the four
 Xavier entry packages below. Each row includes the previous row.
@@ -89,7 +93,7 @@ make -C integration help
 ```
 
 The first Make check prints the expected kernel release, for example
-`7.3.8-300.8.tegra.va39.fc45.aarch64`.Resolve any missing or mismatched component before building. See [checkout variants](docs/integration.md#checkout-variants)
+`7.3.8-300.9.tegra.64k.va48.fc45.aarch64`. Resolve any missing or mismatched component before building. See [checkout variants](docs/integration.md#checkout-variants)
 for local mirrors and existing development workspaces.
 
 For these checks use a Linux host with Git, GNU Make and Python 3.11 or

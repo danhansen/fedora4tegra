@@ -7,6 +7,11 @@ Both engines used 2 MiB concurrently, returned correct results and released
 all 4 MiB. The test covers P2972 with the 64 KiB VA48 kernel. It does not
 qualify NX, PVA execution, other page sizes or a persistent clock policy.
 
+The maintainer also reported over 20 hours of llama.cpp inference on
+the 64 KiB VA48 build 8 stack. This exercises the GPU independently of
+the dual-DLA test. Build 9 carries that page configuration forward and
+requires fresh kernel modules and its own boot check.
+
 ## What changed
 
 NVIDIA removed the Xavier supplier in R36 commit `9a317428`. The port uses

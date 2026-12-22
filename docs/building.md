@@ -85,7 +85,7 @@ BASE_REPO := /srv/tegra/baselines/approved/rpms
 BASE_FEDORA_SRPM := /srv/tegra/inputs/kernel-7.3.8-300.fc45.src.rpm
 BASE_KERNEL_INPUTS := /srv/tegra/baselines/approved/kernel-inputs
 BASE_DRIVER_INPUTS := /srv/tegra/baselines/approved/driver-inputs
-BASE_DRIVER_SRPM := /srv/tegra/baselines/approved/tegra-kmod-36.5-3.13.fc45.src.rpm
+BASE_DRIVER_SRPM := /srv/tegra/baselines/approved/tegra-kmod-36.5-3.14.fc45.src.rpm
 SIGNING_DIR := /private/tegra/build-signing
 SIGNING_FINGERPRINT := REPLACE_WITH_FULL_APPROVED_FINGERPRINT
 ```
